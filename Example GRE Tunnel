@@ -1,0 +1,17 @@
+! --- Primary Tunnel ---
+interface Tunnel0
+ description Cloudflare-Magic-Transit-Primary
+ ip address 10.0.0.1 255.255.255.254    ! Internal IP (Point-to-Point)
+ tunnel source <Your_Public_IP>         ! Your WAN Interface Public IP
+ tunnel destination 162.159.76.111      ! Cloudflare Anycast IP 1
+ tunnel mode gre ip
+ ip mtu 1476                            ! Standard GRE MTU
+!
+! --- Secondary Tunnel ---
+interface Tunnel1
+ description Cloudflare-Magic-Transit-Secondary
+ ip address 10.0.0.3 255.255.255.254    ! Internal IP (Point-to-Point)
+ tunnel source <Your_Public_IP>         ! Your WAN Interface Public IP
+ tunnel destination 172.64.252.65       ! Cloudflare Anycast IP 2
+ tunnel mode gre ip
+ ip mtu 1476
